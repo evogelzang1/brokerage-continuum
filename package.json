@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "verify:lease-vs-own": "node scripts/verify-lease-vs-own.mjs",
+    "sync:centurion": "node scripts/sync-centurion.mjs",
+    "sync:check": "node scripts/sync-centurion.mjs --check"
   },
   "dependencies": {
     "react": "^18.3.1",

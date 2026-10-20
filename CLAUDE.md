@@ -17,6 +17,8 @@ Standalone web app of agent-facing tools covering the CRE listing lifecycle: und
   - `tools/underwriting/ExchangeAnalysis.jsx` — 1031 exchange model
   - `tools/underwriting/FlipModel.jsx` — Flip-model UW
   - `tools/underwriting/ReturnOnCost.jsx` — ROC / development UW
+  - `tools/underwriting/LeaseVsOwn.jsx` — Lease vs Own for industrial owner/users; UI + preview + PDF only
+  - `tools/underwriting/leaseVsOwnModel.js` — Pure engine for the above (NPV at opportunity cost, breakeven rate/year, occupier-profile guidance). Named `...Model` on purpose: Windows resolves `./LeaseVsOwn` to `leaseVsOwn.js` before `LeaseVsOwn.jsx`, so a case-only name clash breaks the build
   - `tools/underwriting/SimplePreview.jsx` — Quick-look preview
   - `MarketingTimeline.jsx` — Phase-driven marketing timeline (Sale + Sale&Lease templates)
   - `EmailGenerators.jsx` — 5 client emails with contentEditable rich-text editor
@@ -45,6 +47,8 @@ Standalone web app of agent-facing tools covering the CRE listing lifecycle: und
 ## Commands
 - `npm run dev` — Dev server
 - `npm run build` — Production build to `dist/`
+- `npm run sync:centurion` — Mirror `src/tools/` into `app/src/pages/brokerage-continuum/` (rewrites the `pdfExport` import depth under `underwriting/`). `sync:check` reports drift without writing. The two copies must stay 1-to-1; run this after every change here
+- `npm run verify:lease-vs-own` — Asserts the Lease vs Own engine against hand-computed figures and that the Centurion mirror is identical
 
 ## Known Issues (per 2026-04-25 audit)
 - No README at repo root — needs purpose + install/build/deploy notes

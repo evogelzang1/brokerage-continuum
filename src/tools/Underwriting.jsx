@@ -3,6 +3,7 @@ import ExchangeAnalysis from './underwriting/ExchangeAnalysis'
 import PortfolioExchange from './underwriting/PortfolioExchange'
 import FlipModel from './underwriting/FlipModel'
 import ReturnOnCost from './underwriting/ReturnOnCost'
+import LeaseVsOwn from './underwriting/LeaseVsOwn'
 import s from './shared.module.css'
 
 const TOOLS = [
@@ -10,6 +11,7 @@ const TOOLS = [
   { id: 'portfolio', label: 'Portfolio 1031', component: PortfolioExchange },
   { id: 'flip', label: 'Flip Model', component: FlipModel },
   { id: 'roc', label: 'Return on Cost', component: ReturnOnCost },
+  { id: 'leaseown', label: 'Lease vs Own', component: LeaseVsOwn },
 ]
 
 export default function Underwriting() {
@@ -21,7 +23,7 @@ export default function Underwriting() {
       <div className={s.toolHeader}>
         <div>
           <div className={s.toolTitle}>Underwriting Tools</div>
-          <div className={s.toolSub}>1031 Exchange · Portfolio 1031 · Flip Model · Return on Cost</div>
+          <div className={s.toolSub}>1031 Exchange · Portfolio 1031 · Flip Model · Return on Cost · Lease vs Own</div>
         </div>
       </div>
       <div className={s.tabs}>
