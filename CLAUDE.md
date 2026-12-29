@@ -43,6 +43,7 @@ Standalone web app of agent-facing tools covering the CRE listing lifecycle: und
 ## Deployment
 - Vercel: `vercel.json` with SPA rewrite rule
 - GitHub: `evogelzang1/brokerage-continuum` (PUBLIC repo)
+- **A git push does NOT deploy.** The GitHub-to-Vercel integration has not fired since Jul 2026 (Lease vs Own sat undeployed for 6 days before anyone noticed). After `npm run build`, run `vercel --prod --yes` from this folder, then confirm the live bundle: `curl -sL https://brokerage-continuum.vercel.app/ | grep -o "assets/index-[^\"]*\.js"` and grep that file for the new feature string
 
 ## Commands
 - `npm run dev` — Dev server
